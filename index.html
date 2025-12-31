@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caravancraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Caravancraft</h1>
+            <p>Convert your photo to Pixel Art</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Upload Section - Full Width -->
+            <div class="upload-section full-width">
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>Upload Foto</h3>
+                        <p>Klik atau drag & drop foto di sini</p>
+                        <span class="file-types">JPG, PNG, GIF</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Display Section -->
+            <div class="photo-display">
+                <!-- Original Preview with Controls -->
+                <div class="original-preview-section">
+                    <h3>Foto Asli</h3>
+                    <div class="original-wrapper" id="originalWrapper">
+                        <canvas id="originalCanvas"></canvas>
+                        <div class="frame-overlay" id="frameOverlay"></div>
+                    </div>
+                    <div id="originalPlaceholder" class="placeholder-small">
+                        Preview foto akan muncul di sini
+                    </div>
+                    
+                    <!-- Compact Controls -->
+                    <div class="compact-controls">
+                        <div class="control-row">
+                            <label for="sizeSelect">Ukuran:</label>
+                            <select id="sizeSelect" class="compact-select">
+                                <option value="80x80">20x20 cm</option>
+                                <option value="120x120">30x30 cm</option>
+                                <option value="120x160">30x40 cm</option>
+                                <option value="160x240">40x60 cm</option>
+                            </select>
+                        </div>
+
+                        <div class="control-row">
+                            <label for="colorCount">Warna:</label>
+                            <select id="colorCount" class="compact-select">
+                                <option value="2">2 Warna</option>
+                                <option value="3">3 Warna</option>
+                                <option value="4">4 Warna</option>
+                                <option value="5">5 Warna</option>
+                                <option value="6">6 Warna</option>
+                            </select>
+                        </div>
+
+                        <div class="control-row" id="customColorsSection" style="display: none;">
+                            <label>Custom:</label>
+                            <div id="colorPickers" class="color-pickers-compact"></div>
+                            <button id="useCustomColors" class="btn-compact">Apply</button>
+                        </div>
+
+                        <div class="control-row">
+                            <label for="brightness">Brightness:</label>
+                            <input type="range" id="brightness" min="-100" max="100" value="0" step="1" class="compact-slider">
+                            <span id="brightnessValue" class="value-display">0</span>
+                        </div>
+
+                        <div class="control-row">
+                            <label for="contrast">Contrast:</label>
+                            <input type="range" id="contrast" min="0" max="200" value="100" step="1" class="compact-slider">
+                            <span id="contrastValue" class="value-display">100</span>
+                        </div>
+
+                        <div class="control-row">
+                            <label for="imageZoom">Zoom:</label>
+                            <div class="zoom-controls-compact">
+                                <button id="imageZoomOut" class="zoom-btn-compact">-</button>
+                                <input type="range" id="imageZoom" min="50" max="300" value="100" step="5" class="compact-slider">
+                                <button id="imageZoomIn" class="zoom-btn-compact">+</button>
+                                <span id="imageZoomValue" class="value-display">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <label>
+                                <input type="checkbox" id="showGrid" checked>
+                                Grid
+                            </label>
+                            <button id="resetOriginalView" class="btn-compact" disabled>Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pixel Art Result -->
+                <div class="preview-section">
+                    <h3>Hasil Pixel Art</h3>
+                    <div class="preview-box">
+                        <canvas id="pixelCanvas"></canvas>
+                        <div id="pixelPlaceholder" class="placeholder">
+                            Hasil pixel art akan muncul di sini
+                        </div>
+                    </div>
+                    <div id="pixelInfo" class="pixel-info"></div>
+                    <div class="color-palette" id="colorPalette"></div>
+                    <button id="downloadBtn" class="btn-download" disabled>
+                        ⬇ Download Hasil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
